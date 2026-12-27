@@ -612,7 +612,52 @@
         padding: 15px 18px;
       }
     }
+/* Mobile: заголовок бронирования не перекрывается панелями */
+#bookingCard {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+  min-width: 0;
+}
 
+html {
+  scroll-padding-top: calc(var(--header-height) + 24px);
+  scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 560px) {
+  .booking-section {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .booking-card {
+    scroll-margin-top: calc(var(--header-height) + 18px);
+  }
+
+  .card-heading {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .card-heading > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .card-heading h2 {
+    font-size: clamp(19px, 5.3vw, 22px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .step-mark {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .info-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+}
   </style>
 </head>
 <body>
@@ -680,13 +725,13 @@
               <div><strong>Время работы</strong><span>Ежедневно, 12:00–00:00</span></div>
             </div>
             <div class="info-row">
-              <div class="info-icon" aria-hidden="true">↗</div>
+              <div class="info-icon" aria-hidden="true"></div>
               <div><strong>Связаться с нами</strong><a href="tel:+79274809404">+7 (927) 480-94-04</a></div>
             </div>
           </div>
         </div>
 
-        <section class="booking-card reveal" aria-labelledby="bookingTitle">
+        <section class="booking-card reveal" id="bookingCard" aria-labelledby="bookingTitle">
           <div id="formStep">
             <div class="card-heading">
               <div>
